@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Chocolate Day Swara!</title>
+    <!-- Importing nice fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for the celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* General Reset and Layout */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #d32f2f; /* KitKat Red */
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            color: white;
+        }
+
+        /* The Heading */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        /* The Container for the Virtual KitKat */
+        .kitkat-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s;
+            z-index: 5;
+        }
+
+        .kitkat-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        /* The KitKat Bars (CSS Art) */
+        .kitkat-bar {
+            display: flex;
+            gap: 5px;
+        }
+
+        .finger {
+            width: 80px;
+            height: 220px;
+            background: linear-gradient(135deg, #5d4037 0%, #3e2723 100%); /* Chocolate Brown */
+            border-radius: 10px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.4), inset 2px 2px 5px rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* The Logo Text on the chocolate */
+        .finger span {
+            transform: rotate(-90deg);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.15);
+            letter-spacing: 2px;
+            user-select: none;
+        }
+
+        /* Animation Classes for when it breaks */
+        .broken-left {
+            transform: rotate(-15deg) translateX(-30px) translateY(20px);
+            opacity: 0;
+        }
+        .broken-right {
+            transform: rotate(15deg) translateX(30px) translateY(20px);
+            opacity: 0;
+        }
+
+        /* The Instruction Tooltip */
+        .click-hint {
+            margin-top: 20px;
+            font-size: 1rem;
+            animation: bounce 1.5s infinite;
+            background: white;
+            color: #d32f2f;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* The Hidden Content Card */
+        .hidden-content {
+            display: none; /* Hidden initially */
+            background: white;
+            color: #333;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-top: -200px; /* Overlap effect */
+            z-index: 100;
+            animation: popUp 0.8s ease-out;
+        }
+
+        @keyframes popUp {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .hidden-content h2 {
+            color: #d32f2f;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* The Task List */
+        .task-list {
+            text-align: left;
+            background: #fff0f0;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px dashed #d32f2f;
+        }
+
+        .task-list h3 {
+            margin-top: 0;
+            color: #5d4037;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        .task-item input {
+            margin-right: 10px;
+            accent-color: #d32f2f;
+            transform: scale(1.3);
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #d32f2f;
+            font-size: 1.2rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1 id="main-title">Hey Swara! ❤️</h1>
+
+    <!-- The Virtual KitKat -->
+    <div class="kitkat-wrapper" onclick="breakKitKat()">
+        <div class="kitkat-bar">
+            <div class="finger" id="f1"><span>SWARA</span></div>
+            <div class="finger" id="f2"><span>KITKAT</span></div>
+        </div>
+        <div class="click-hint" id="hint">Tap to take a break!</div>
+    </div>
+
+    <!-- The Hidden Card (Appears after click) -->
+    <div class="hidden-content" id="card">
+        <h2>Happy Chocolate Day!</h2>
+        <p class="message">
+            Just like a KitKat, you are the sweetest break in my day. Life is just crunchy and sweet with you!
+        </p>
+
+        <div class="task-list">
+            <h3>🍫 Swara's Special Tasks:</h3>
+            <div class="task-item">
+                <input type="checkbox" id="t1"> <label for="t1">Eat a real KitKat today.</label>
+            </div>
+            <div class="task-item">
+                <input type="checkbox" id="t2"> <label for="t2">Send your cutest selfie to Sahil.</label>
+            </div>
+            <div class="task-item">
+                <input type="checkbox" id="t3"> <label for="t3">Smile right now!</label>
+            </div>
+        </div>
+
+        <p class="signature">Love, Sahil 🌹</p>
+    </div>
+
+    <script>
+        function breakKitKat() {
+            // 1. Animate the fingers breaking away
+            document.getElementById('f1').classList.add('broken-left');
+            document.getElementById('f2').classList.add('broken-right');
+            
+            // 2. Hide the hint and title
+            document.getElementById('hint').style.display = 'none';
+            document.getElementById('main-title').innerText = "Yay!";
+
+            // 3. Trigger Confetti Explosion
+            var duration = 3000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ffffff', '#d32f2f', '#5d4037'] // KitKat colors
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ffffff', '#d32f2f', '#5d4037']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // 4. Show the hidden card after a short delay
+            setTimeout(() => {
+                document.querySelector('.kitkat-wrapper').style.display = 'none'; // Remove the bar
+                document.getElementById('card').style.display = 'block'; // Show card
+            }, 600);
+        }
+    </script>
+
+</body>
+</html>
